@@ -1,0 +1,354 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aktivitetstekster for AS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one reading column; a sticky search bar; a ruled register of fixed texts grouped by bransje. */
+  :root {
+    --paper: #f5f8f6;
+    --sheet: #ffffff;
+    --ink: #13221d;
+    --muted: #5a6a64;
+    --rule: #d8e1dc;
+    --spruce: #1d6a55;
+    --spruce-soft: #e2efe9;
+    --mark: #fbe59c;
+    --focus: #2a8f73;
+    --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1513; --sheet: #141e1b; --ink: #e5eeea; --muted: #93a59f; --rule: #26332f;
+      --spruce: #63c6a6; --spruce-soft: #1a2e28; --mark: #5c4b12; --focus: #63c6a6;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0e1513; --sheet: #141e1b; --ink: #e5eeea; --muted: #93a59f; --rule: #26332f;
+    --spruce: #63c6a6; --spruce-soft: #1a2e28; --mark: #5c4b12; --focus: #63c6a6;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 48px;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--paper);
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  header.intro { padding-block: 40px 20px; display: grid; gap: 12px; }
+  .eyebrow {
+    font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--spruce);
+  }
+  h1 {
+    font: 700 clamp(28px, 5vw, 40px)/1.1 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance;
+  }
+  .lede { margin: 0; max-width: 62ch; color: var(--muted); font-size: 16px; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: var(--paper); padding-block: 12px 10px;
+    border-bottom: 1px solid var(--rule);
+    display: grid; gap: 10px;
+  }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .search { flex: 1 1 280px; position: relative; min-width: 0; }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  input[type="search"], select {
+    width: 100%; font: 500 16px/1.2 var(--body); color: var(--ink);
+    background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 13px 14px;
+  }
+  input[type="search"] { padding-left: 42px; }
+  select { flex: 0 1 260px; width: auto; min-width: 0; padding-right: 32px; }
+  input[type="search"]:focus-visible, select:focus-visible, button:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+  }
+  .hints { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 13px; }
+  .hint {
+    font: 500 13px/1 var(--body); color: var(--spruce); background: var(--spruce-soft);
+    border: 0; border-radius: 999px; padding: 7px 11px; cursor: pointer;
+  }
+  .hint:hover { text-decoration: underline; }
+  .count { font: 400 13px/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  main { display: grid; gap: 28px; padding-block: 20px; }
+  section.group h2 {
+    font: 600 13px/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline;
+  }
+  section.group h2 .n { font: 400 12px/1 var(--mono); letter-spacing: 0; }
+  ul.list { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; }
+  li.row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center;
+    padding: 12px 16px; border-top: 1px solid var(--rule);
+  }
+  li.row:first-child { border-top: 0; }
+  .txt { margin: 0; font: 600 16px/1.35 var(--display); }
+  .meta { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .meta .nace { font: 500 12.5px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .chip {
+    display: inline-block; font: 500 12px/1 var(--body); color: var(--spruce);
+    background: var(--spruce-soft); border-radius: 999px; padding: 4px 8px; margin-right: 6px;
+  }
+  .side { display: flex; gap: 10px; align-items: center; }
+  .kode {
+    font: 500 13px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums;
+    border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px;
+  }
+  .kode small { display: block; font: 500 9px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  button.copy {
+    font: 600 13px/1 var(--body); color: var(--sheet); background: var(--spruce);
+    border: 0; border-radius: 8px; padding: 9px 12px; cursor: pointer; min-width: 74px;
+  }
+  button.copy.done { background: var(--ink); }
+  mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+  .empty {
+    background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 20px;
+  }
+  .empty h2 { font: 600 18px/1.3 var(--display); margin: 0 0 6px; }
+  .empty p { margin: 0; color: var(--muted); }
+
+  aside.own {
+    border-top: 1px solid var(--rule); padding-block: 28px 0; display: grid; gap: 10px;
+  }
+  aside.own h2 { font: 700 22px/1.2 var(--display); margin: 0; text-wrap: balance; }
+  aside.own p { margin: 0; max-width: 62ch; }
+  aside.own ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 62ch; }
+  .example {
+    font: 500 14px/1.4 var(--mono); background: var(--sheet); border: 1px dashed var(--rule);
+    border-radius: 8px; padding: 10px 12px; max-width: 62ch; overflow-wrap: anywhere;
+  }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--muted); max-width: 62ch; }
+
+  .toast {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    background: var(--ink); color: var(--paper); font: 500 14px/1 var(--body);
+    padding: 12px 16px; border-radius: 10px; z-index: 20;
+  }
+
+  @media (max-width: 560px) {
+    li.row { grid-template-columns: minmax(0, 1fr); }
+    .side { justify-content: space-between; }
+    select { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button.copy { transition: background-color .15s ease; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">Faste tekster · aksjeselskap (AS)</span>
+    <h1>Hva skal selskapet drive med?</h1>
+    <p class="lede">Ved stiftelse må selskapet oppgi aktivitet og bransje. Brønnøysundregistrene har en liste med <strong>faste tekster</strong> for dette. Søk etter det selskapet skal gjøre, og kopier teksten som passer best. Send den til den som registrerer selskapet for deg.</p>
+  </header>
+
+  <div class="bar">
+    <div class="controls">
+      <label class="search" for="q">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Søk, f.eks. programvare, frisør, regnskap" aria-label="Søk i faste tekster">
+      </label>
+      <select id="cat" aria-label="Velg bransje"></select>
+    </div>
+    <div class="hints">
+      <span>Prøv:</span>
+      <button class="hint" type="button">programvare</button>
+      <button class="hint" type="button">konsulent</button>
+      <button class="hint" type="button">eiendom</button>
+      <button class="hint" type="button">netthandel</button>
+      <button class="hint" type="button">holding</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <main id="results"></main>
+
+  <aside class="own" id="own">
+    <h2>Finner du ingen tekst som passer?</h2>
+    <p>Da kan selskapet bruke en egen beskrivelse. Brønnøysundregistrene må godkjenne den, og det kan ta lengre tid. Beskrivelsen bør:</p>
+    <ul>
+      <li>si hva slags produkter eller tjenester selskapet skal lage eller selge, og til hvem</li>
+      <li>gjerne si hvilken bransje selskapet er i</li>
+      <li>være skrevet på norsk, med høyst 100 tegn</li>
+    </ul>
+    <p>Eksempel:</p>
+    <div class="example">Utvikling og salg av programvare til bedrifter</div>
+  </aside>
+
+  <footer>
+    Kilde: Brønnøysundregistrene, faste tekster for aktivitet og bransje for organisasjonsformen AS, hentet 30. november 2026. Næringskodene følger standarden SN2025. Brønnøysundregistrene setter den endelige næringskoden.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const DATA = [["100","Musikk, kunst og kultur",[["1000","Utøvende musiker.","90.201","Utøvende kunstnerisk virksomhet og underholdningsvirksomhet innenfor musikk"],["1002","Profesjonell danser.","90.202","Utøvende kunstnerisk virksomhet og underholdningsvirksomhet innenfor scenekunst"],["1010","DJ (Disc jockey).","90.201","Utøvende kunstnerisk virksomhet og underholdningsvirksomhet innenfor musikk"],["1020","Kunstmaler.","90.120","Skapende kunstnerisk virksomhet innenfor visuell kunst"],["1030","Billedhugger.","90.120","Skapende kunstnerisk virksomhet innenfor visuell kunst"],["1040","Skuespiller.","90.202","Utøvende kunstnerisk virksomhet og underholdningsvirksomhet innenfor scenekunst"],["1041","Produksjon av digital kunst.","90.120","Skapende kunstnerisk virksomhet innenfor visuell kunst"],["1042","Blomsterdekoratør.","90.120","Skapende kunstnerisk virksomhet innenfor visuell kunst",["florist"]],["1050","Foredragsholder.","90.209","Annen utøvende kunstnerisk virksomhet og underholdningsvirksomhet ikke nevnt annet sted",["Foredrag, taler, konferansier"]],["1060","Scenetjenester som instruktør.","90.390","Andre tjenester tilknyttet kunstnerisk virksomhet og underholdningsvirksomhet",["Instruktør","Teater"]],["1062","Scenetjenester som produsent.","90.390","Andre tjenester tilknyttet kunstnerisk virksomhet og underholdningsvirksomhet",["Produsent","Teater"]],["1064","Lydtekniker på konserter eller andre sceneshow.","90.390","Andre tjenester tilknyttet kunstnerisk virksomhet og underholdningsvirksomhet",["Lydmann"]],["1066","Lystekniker på konserter eller andre sceneshow.","90.390","Andre tjenester tilknyttet kunstnerisk virksomhet og underholdningsvirksomhet",["Lysmann"]],["1068","Scenetjenester som regissør.","90.390","Andre tjenester tilknyttet kunstnerisk virksomhet og underholdningsvirksomhet",["Regissør, regi"]],["1070","Manager for skuespillere, musikere og andre kunstnere.","74.990","All annen faglig, vitenskapelig og teknisk virksomhet ikke nevnt annet sted",["management"]],["1080","Forfatter, alle typer litterære genre.","90.111","Skapende kunstnerisk virksomhet innenfor litteratur"],["1100","Komponist.","90.112","Skapende kunstnerisk virksomhet innenfor komposisjon av musikk"],["1110","Produksjon av musikk.","59.200","Produksjon og utgivelse av musikk- og lydopptak",["Musikk","Produsent","Komponist","Låtskriver"]],["1120","Utgivelse av musikk og lydopptak.","59.200","Produksjon og utgivelse av musikk- og lydopptak"],["1130","Produksjon av film, video og fjernsynsprogram.","59.110","Produksjon av film, video og fjernsynsprogrammer",["TV-produsent","Film","TV"]],["1135","Kunstfotograf.","74.200","Fotografvirksomhet"]]],["110","Jordbruk, dyrehold",[["1140","Melkeproduksjon på storfe.","01.410","Melkeproduksjon på storfe og oppdrett av melkekyr"],["1150","Kjøttproduksjon på storfe.","01.420","Oppdrett av annet storfe til kjøttproduksjon og sædproduksjon"],["1160","Svinehold.","01.460","Svinehold"],["1170","Sauehold.","01.451","Sauehold"],["1180","Geitehold.","01.452","Geitehold"],["1190","Hestehold og oppdrett av hester.","01.430","Hestehold"],["1200","Oppdrett av høns og andre fjørfe for kjøttproduksjon.","01.479","Annet fjørfehold"],["1210","Hønsehold for eggproduksjon.","01.471","Hold av verpehøner for konsumeggproduksjon"],["1220","Reindrift.","01.481","Reindrift"],["1230","Birøkt, honningproduksjon.","01.489","Husdyrhold ikke nevnt annet sted"],["1250","Oppdrett av hunder, katter eller andre kjæledyr.","01.489","Husdyrhold ikke nevnt annet sted"]]],["120","Tjenester til husdyrhold og planteproduksjon",[["1270","Avløser.","01.620","Tjenester tilknyttet husdyrhold"],["1272","Klipping av sauer.","01.620","Tjenester tilknyttet husdyrhold"],["1274","Hovslagertjenester.","01.620","Tjenester tilknyttet husdyrhold"],["1280","Veterinærtjenester.","75.000","Veterinærtjenester",["Vetrinær","Dyrlege"]],["1290","Hundedressur.","96.990","Andre personlige tjenester ikke nevnt annet sted",["hundetrening"]],["1300","Drift av kennel (hunde- eller kattepass).","96.990","Andre personlige tjenester ikke nevnt annet sted",["Dyrepass"]],["1350","Leiekjøring med traktor.","01.610","Tjenester tilknyttet planteproduksjon"]]],["130","Jordbruk planteproduksjon",[["1310","Dyrking av korn.","01.110","Dyrking av korn, unntatt ris, belgvekster og oljeholdige vekster"],["1320","Fôrproduksjon, gressproduksjon.","01.190","Dyrking av ettårige vekster ellers"],["1330","Dyrking av frukt.","01.240","Dyrking av kjernefrukter og steinfrukter"],["1340","Dyrking av bær.","01.250","Dyrking av annen frukt som vokser på trær eller busker samt nøtter"],["1360","Dyrking av grønnsaker og poteter.","01.130","Dyrking av grønnsaker, meloner, rot- og knollvekster"]]],["140","Skogbruk",[["1370","Avvirkning, skogskjøtsel mv. i egen skog.","02.200","Avvirkning"],["1380","Avvirkning, tømmerhogst og vedhogst på oppdrag hos skogeiere.","02.400","Tjenester tilknyttet skogbruk"],["1390","Tjenester tilknyttet skogbruk, skogsentreprenør.","02.400","Tjenester tilknyttet skogbruk"],["1400","Skogskjøtsel, planting og rydding på oppdrag.","02.100","Skogskjøtsel og andre skogbruksaktiviteter"]]],["150","Fiske",[["1410","Hav- og kystfiske.","03.110","Fiske og fangst i sjø"],["1420","Ferskvannsfiske.","03.120","Fiske og fangst i ferskvann"]]],["160","Bygge- og anleggsbransjen",[["1430","Tømrearbeid, oppføring og vedlikehold av bygninger.","41.000","Oppføring av bygninger"],["1440","Snekkerarbeid, montering av dører, vinduer, kjøkken med mer.","43.320","Snekkerarbeid",["Håndverker"]],["1441","Møbelsnekring.","31.000","Produksjon av møbler"],["1450","Rørleggertjenester.","43.221","Rørleggerarbeid",["Rørlegger"]],["1460","Elektrikertjenester.","43.210","Elektrisk installasjonsarbeid",["Elektriker"]],["1470","Malertjenester.","43.340","Maler- og glassarbeid",["Maler","Male"]],["1480","Gulvlegging, flislegging og tapetsering.","43.330","Gulvlegging og tapetsering",["Håndverker"]],["1490","Grunnarbeid (graving, drenering, sprengning, planering).","43.120","Grunnarbeid"],["1500","Murertjenester.","43.910","Murerarbeid",["murer"]],["1510","Blikkenslagertjenester (på tak).","43.410","Takarbeid",["blikkenslager"]],["1520","Blikkenslagertjenester (ventilasjon, kanaler).","43.223","Ventilasjonsarbeid",["blikkenslager"]],["1530","Installasjon av kuldeanlegg og varmepumper.","43.222","Kuldeanlegg-, varmepumpearbeid og installasjon av peiser"],["1540","Ingeniør- og prosjektledertjenester innen byggeprosjekter.","71.121","Byggeteknisk konsulentvirksomhet"],["1545","Totalentreprenør for utvikling av byggeprosjekter for salg eller utleie.","68.120","Utvikling og salg av byggeprosjekter",["Entreprenør","Bygg","Eiendomsutvikling"]]]],["170","Undervisning",[["1575","Undervisning innen sport og idrett.","85.510","Undervisning innenfor idrett og rekreasjon"],["1580","Undervisning i musikk til barn og ungdom.","85.521","Kulturskoleundervisning til barn og unge",["Musikklærer","Musikkpedagog"]],["1590","Undervisning i dans til barn og ungdom.","85.521","Kulturskoleundervisning til barn og unge",["Dansepedagog","Danselærer"]],["1591","Undervisning i ridning.","85.510","Undervisning innenfor idrett og rekreasjon",["Ridelærer"]],["1600","Trafikkskole/kjøreskole.","85.531","Undervisning ved godkjente trafikkskoler",["Kjørelærer"]],["1610","Yogainstruktør.","85.510","Undervisning innenfor idrett og rekreasjon"]]],["180","IT-bransjen",[["1620","Konsulenttjenester innen IT.","62.200","Konsulentvirksomhet tilknyttet informasjonsteknologi og forvaltning og drift av it-systemer",["IT-konsulent"]],["1629","Programvareutvikling.","62.100","Dataprogrammeringstjenester",["Utvikler","teknologi","software","tech"]],["1630","Programmering.","62.100","Dataprogrammeringstjenester",["utvikler"]],["1650","Drift av web-portaler.","63.910","Drift av søkemotorer"]]],["190","Designvirksomhet",[["1670","Industridesign, produktdesign.","74.110","Industri-, produkt- og motedesignvirksomhet"],["1680","Grafisk design.","74.120","Grafisk design og visuell kommunikasjonsdesign"],["1690","WEB-design.","62.100","Dataprogrammeringstjenester",["UX-designer"]],["1691","Design av klær.","74.110","Industri-, produkt- og motedesignvirksomhet",["Klesdesigner","mote","fashion"]],["1692","Design av 3D modeller.","74.140","Annen spesialisert designvirksomhet",["Modellering","prototyping"]],["1700","Interiørdesign.","74.130","Interiørdesignvirksomhet"]]],["200","Frisør og hudpleie, skjønnhetspleie",[["1710","Frisering.","96.210","Frisering og barbering",["Frisør","Klinikk"]],["1711","Barbering.","96.210","Frisering og barbering",["Barberer"]],["1720","Hudpleie.","96.220","Skjønnhetspleie",["Klinikk"]],["1730","Negledesign.","96.220","Skjønnhetspleie",["negltekniker"]],["1740","Manikyr.","96.220","Skjønnhetspleie"],["1750","Pedikyr.","96.220","Skjønnhetspleie"],["1760","Tatovering.","96.990","Andre personlige tjenester ikke nevnt annet sted"],["1770","Piercing.","96.990","Andre personlige tjenester ikke nevnt annet sted"]]],["210","Velvære",[["1780","Drift av solarium.","96.230","Aktiviteter i dagspa, badstue og dampbad"],["1790","Drift av SPA.","96.230","Aktiviteter i dagspa, badstue og dampbad"],["1800","Velværemassasje.","96.230","Aktiviteter i dagspa, badstue og dampbad",["Massasje"]]]],["220","Helsetjenester",[["1810","Allmennlegetjenester.","86.210","Allmennlegetjenester",["Lege","Klinikk"]],["1820","Spesialistlegetjenester.","86.221","Spesialiserte legetjenester, unntatt psykiatriske legetjenester",["Lege","Klinikk"]],["1822","Øyelegetjenester.","86.221","Spesialiserte legetjenester, unntatt psykiatriske legetjenester",["Klinikk"]],["1824","Gynekologtjenester.","86.221","Spesialiserte legetjenester, unntatt psykiatriske legetjenester",["Klinikk"]],["1830","Psykologtjenester.","86.930","Psykolog- og psykoterapitjenester, unntatt legetjenester innenfor psykiatri",["Klinikk"]],["1840","Psykiatritjenester.","86.222","Psykiatriske legetjenester",["Klinikk"]],["1850","Tannlegetjenester.","86.230","Tannlegetjenester",["Klinikk"]],["1860","Tannpleiertjenester.","86.993","Andre helsetjenester ellers",["Klinikk"]],["1861","Sykepleiertjenester.","86.941","Sykepleietjenester og andre helsetjenester i hjemmet"],["1862","Dermatologisk sykepleiertjenester.","86.941","Sykepleietjenester og andre helsetjenester i hjemmet"],["1870","Jordmortjenester.","86.942","Helsestasjons- og skolehelsetjenester",["Klinikk"]],["1880","Kiropraktortjenester.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin",["Klinikk"]],["1881","Psykoterapeuttjenester.","86.930","Psykolog- og psykoterapitjenester, unntatt legetjenester innenfor psykiatri"],["1882","Audiograftjenester.","86.993","Andre helsetjenester ellers"],["1890","Manuellterapeuttjenester.","86.950","Fysioterapi- og ergoterapitjenester",["Klinikk"]],["1900","Terapeutisk massasje.","86.950","Fysioterapi- og ergoterapitjenester",["Massasje","Klinikk"]],["1910","Fotterapeuttjenester.","86.991","Ortopedi- og fotterapitjenester",["Klinikk"]],["1930","Logopedtjenester.","86.993","Andre helsetjenester ellers"],["1940","Fysioterapeuttjenester.","86.950","Fysioterapi- og ergoterapitjenester",["Klinikk"]],["1950","Miljøterapeuttjenester.","86.992","Forebyggende helsearbeid"],["1960","Kostholdsveiledning, ernæringsfysiologi.","86.992","Forebyggende helsearbeid",["Livsstil","mat","rådgivning"]]]],["224","Omsorgstjenester",[["1970","Støttekontakt for voksne.","88.106","Støttekontakt- og besøkstjeneste"],["1980","Barnevernstjenester.","88.991","Barneverntjenester"],["1990","Fosterhjem.","88.991","Barneverntjenester"],["2000","Drift av barnehage.","85.100","Førskoleundervisning og drift av barnehager"],["2010","Dagmamma.","88.910","Dagaktivitetstilbud for barn"]]],["230","Reparasjoner og vedlikehold",[["2020","Reparasjon og vedlikehold av biler.","95.310","Reparasjon og vedlikehold av motorvogner",["Bilmekaniker","Mekaniker","Bilverksted"]],["2021","Bilpleie.","95.310","Reparasjon og vedlikehold av motorvogner"],["2022","Bilvask.","95.310","Reparasjon og vedlikehold av motorvogner",["Renhold","vask"]],["2030","Reparasjon og vedlikehold av motorsykler.","95.320","Reparasjon og vedlikehold av motorsykler",["Mekaniker"]],["2040","Reparasjon av maskiner til landbruk/skogbruk, bygg- og anlegg og industri ellers.","33.120","Reparasjon og vedlikehold av maskiner"],["2050","Reparasjon av husholdningsvarer og hageredskaper.","95.220","Reparasjon og vedlikehold av husholdningsvarer og hageredskaper"],["2060","Sykkelreparatør.","95.290","Reparasjon og vedlikehold av andre husholdningsvarer og varer til personlig bruk ikke nevnt annet sted",["Sykkelverksted"]],["2070","Reparasjon av møbler, omtrekking og restaurering.","95.240","Reparasjon og vedlikehold av møbler og boliginnredning",["Møbeltapetserer"]],["2080","Reparasjon av datamaskiner.","95.100","Reparasjon og vedlikehold av datamaskiner og kommunikasjonsutstyr"],["2090","Reparasjon av mobiltelefoner.","95.100","Reparasjon og vedlikehold av datamaskiner og kommunikasjonsutstyr"],["2091","Reparasjon og tilpassning av klær.","95.290","Reparasjon og vedlikehold av andre husholdningsvarer og varer til personlig bruk ikke nevnt annet sted",["Skredder"]],["2092","Reparasjon og av vedlikehold av skotøy.","95.230","Reparasjon og vedlikehold av skotøy og lærvarer",["Skomaker"]]]],["240","Handel",[["2100","Butikkhandel med klær.","47.710","Detaljhandel med klær",["Klesbutikk"]],["2101","Butikkhandel med sko.","47.720","Detaljhandel med skotøy og lærvarer",["skobutikk"]],["2102","Butikkhandel med sportsutstyr.","47.631","Detaljhandel med sportsvarer",["sportsbutikk"]],["2103","Butikkhandel med kosmetikk, parfyme og andre produkter til personlig pleie.","47.750","Detaljhandel med kosmetikk og toalettartikler"],["2105","Butikkhandel med kjøkkeninnredninger og garderobeinnredninger.","47.520","Detaljhandel med jernvarer, byggevarer, fargevarer og glass",["kjøkkenbutikk"]],["2106","Kioskhandel.","47.110","Detaljhandel med bredt vareutvalg med hovedvekt på nærings- og nytelsesmidler"],["2109","Butikkhandel og netthandel med deler og utstyr til personbiler.","47.820","Detaljhandel med deler og utstyr til motorvogner"],["2110","Salg av personbiler, nye og brukte.","47.810","Detaljhandel med motorvogner",["Bilbutikk","bilforhandler","forhandler"]],["2111","Butikkhandel med møbler.","47.551","Detaljhandel med møbler, gjelder også madrasser",["Møbelbutikk"]],["2112","Butikkhandel med interiørartikler.","47.559","Detaljhandel med innredningsartikler ikke nevnt annet sted",["Interiørbutikk"]],["2113","Butikkhandel med kunst.","47.690","Detaljhandel med kulturvarer ikke nevnt annet sted",["Kunstgalleri","Galleri"]],["2114","Butikkhandel med garn og tilbehør.","47.510","Detaljhandel med tekstiler og utstyrsvarer",["Strikkebutikk","strikking","strikketøy","håndarbeid","possement"]],["2115","Agenturhandel med klær.","46.160","Agenturhandel med tekstiler, klær, pelsskinn, skotøy og lærvarer",["klesagentur"]],["2116","Agenturhandel med interiørartikler.","46.150","Agenturhandel med møbler, husholdningsvarer og jernvarer",["møbelagentur"]],["2117","Agenturhandel med biler.","46.180","Agenturhandel med spesialisert vareutvalg ellers",["bilagent","bilagentur"]],["2120","Drift av dagligvarebutikk.","47.110","Detaljhandel med bredt vareutvalg med hovedvekt på nærings- og nytelsesmidler",["Matbutikk"]],["2125","Homeparty, salg av hudpleieprodukter.","47.920","Formidlingstjenester tilknyttet detaljhandel med spesialisert vareutvalg"],["2126","Homeparty, salg av klær.","47.920","Formidlingstjenester tilknyttet detaljhandel med spesialisert vareutvalg"]]],["245","Bensin- og ladestasjon",[["2121","Drift av ladestasjon for tyngre kjøretøy.","35.150","Handel med elektrisitet"],["2122","Drift av bensinstasjon, betjent.","47.300","Detaljhandel med drivstoff til motorvogner"],["2123","Drift av bensinstasjon, ubetjent.","47.300","Detaljhandel med drivstoff til motorvogner"],["2124","Drift av ladestasjon for elbiler.","35.150","Handel med elektrisitet"]]],["250","Transport og budtjenester",[["2130","Drosjekjøring.","49.330","Passasjertransport på forespørsel utført av fører med kjøretøy",["Taxi"]],["2131","Flyttetransport.","49.420","Flyttetransport",["Flyttehjelp","flyttebyrå","flyttebil"]],["2140","Lastebiltransport.","49.410","Godstransport på vei"],["2142","Transport av gods på vei.","49.410","Godstransport på vei"],["2145","Utenriks sjøfart med gods.","50.201","Utenriks sjøfart med gods"],["2150","Budtjenester.","53.200","Andre post- og budtjenester"],["2160","Matlevering fra butikker og restauranter.","53.200","Andre post- og budtjenester"]]],["260","Servering av mat, bakevarer og drikke",[["2180","Drift av restaurant/kafe.","56.110","Drift av restauranter",["Restaurant","Café"]],["2181","Drift av pub.","56.300","Drift av barer",["bar"]],["2190","Drift av gatekjøkken.","56.110","Drift av restauranter",["Gatekjøkken","Food truck","Matbod","Take away","Pølsebu"]],["2200","Catering.","56.210","Catering for arrangementer"],["2210","Konditori med kafedrift.","56.110","Drift av restauranter",["Kaker"]],["2220","Drift av kantine.","56.220","Kantinedrift og annen cateringvirksomhet",["Kjøkken"]],["2230","Produksjon og salg av bakevarer.","10.710","Produksjon av brød og ferske konditorvarer",["Bakeri"]],["2235","Produksjon og salg av bakevarer, kaker og lefser.","10.710","Produksjon av brød og ferske konditorvarer"]]],["270","Reiseliv og overnatting",[["2240","Utleie av feriehus.","55.200","Drift av vandrerhjem og ferieleiligheter"],["2250","Drift av campingplass.","55.300","Drift av campingplasser",["Camping"]],["2260","Drift av hotell, pensjonat, motell.","55.100","Drift av hoteller"],["2280","Guide og reiseleder.","79.902","Guide- og reiseledervirksomhet",["Turisme","Opplevelser"]]]],["280","Utleie",[["2290","Utleie av fast eiendom.","68.200","Utleie av egen eller leid fast eiendom"],["2291","Utleie av båt (uten fører).","77.210","Utleie og leasing av sports- og fritidsutstyr",["båtutleie"]],["2292","Utleie av snøskuter.","77.110","Utleie og leasing av biler og andre lette motorvogner",["scooter","snøscooter"]],["2293","Utleie av sykler.","77.210","Utleie og leasing av sports- og fritidsutstyr",["sykkelutleie","sykkel"]],["2294","Utleie av EL-sparkesykler.","77.210","Utleie og leasing av sports- og fritidsutstyr"],["2300","Utleie av personbiler (uten fører).","77.110","Utleie og leasing av biler og andre lette motorvogner",["Leiebil"]],["2310","Utleie av lastebiler (uten fører).","77.120","Utleie og leasing av lastebiler",["Leiebil"]],["2311","Utleie og leasing av landbruksmaskiner og -utstyr uten fører.","77.310","Utleie og leasing av landbruksmaskiner og -utstyr"],["2320","Utleie av bygg- og anleggsmaskiner (uten personell).","77.320","Utleie og leasing av bygge- og anleggsmaskiner og -utstyr",["Maskinutleie"]],["2331","Korttidsutleie av hus, hytte, leilighet eller rom.","55.200","Drift av vandrerhjem og ferieleiligheter"]]],["290","Eiendomstjenester",[["2340","Vaktmestertjenester.","81.100","Kombinerte tjenester tilknyttet eiendomsdrift",["Vaktmester"]],["2341","Boligstyling.","74.130","Interiørdesignvirksomhet",["Interiør","boligstyling"]],["2342","Rydding og organisering av private hjem.","96.910","Personlig tjenesteyting i husholdninger",["Rengjøring","vaskedame","vaskehjelp","renhold"]],["2350","Gartnertjenester.","81.300","Beplantning av hager og parkanlegg",["Gartner","hage"]],["2360","Arkitekttjenester, bygg.","71.110","Arkitektvirksomhet",["Arkitekt"]],["2370","Interiørdesign, interiørarkitekt og interiørkonsulenttjenester.","74.130","Interiørdesignvirksomhet",["Interiør","bolig"]],["2391","Kjøp og salg av egen fast eiendom.","68.110","Kjøp og salg av egen fast eiendom"],["2392","Eiendomsforvaltning på vegne av andre.","68.320","Eiendomsforvaltning på oppdrag",["Utleiemegler","drift","vedlikehold"]],["2395","Eiendomsmegler.","68.310","Eiendomsmegling og andre formidlingstjenester for eiendom"]]],["300","Renhold",[["2400","Rengjøring av bygninger, bolighus, kontorer og lignende.","81.210","Rengjøring av bygninger",["Renhold inne","Vask inne"]],["2420","Rengjøring av bygninger utvendig, vinduer og lignende.","81.220","Utvendig rengjøring av bygninger og industriell rengjøring",["Renhold utvendig","Vask ute"]],["2421","Fasadevask.","81.220","Utvendig rengjøring av bygninger og industriell rengjøring",["Rengjøring"]]]],["310","Sport, idrett og trening",[["2430","Gaming/E-sport.","93.190","Sportsaktiviteter ikke nevnt annet sted"],["2435","Drift av treningssenter.","93.130","Treningssentervirksomhet",["gym"]],["2440","Profesjonell idrettsutøver.","93.190","Sportsaktiviteter ikke nevnt annet sted"],["2450","Personlig trener.","85.510","Undervisning innenfor idrett og rekreasjon"],["2460","Pilatesinstruktør.","85.510","Undervisning innenfor idrett og rekreasjon"],["2470","Profesjonell trener/instruktør innen idrett.","85.510","Undervisning innenfor idrett og rekreasjon"]]],["311","Opplevelsesaktiviteter",[["3000","Organisering og utleie av utstyr til rafting.","93.291","Opplevelsesaktiviteter"],["3001","Organisering og utleie av utstyr til fjellklatring.","93.291","Opplevelsesaktiviteter"],["3002","Organisering og utleie av utstyr til hundesledeturer.","93.291","Opplevelsesaktiviteter"]]],["320","Regnskap og revisjon",[["2480","Regnskapsføring.","69.202","Regnskapsføring og bokføring",["Regnskapsfører"]],["2490","Revisjon.","69.201","Revisjon",["Revisor"]]]],["330","Juridisk tjenesteyting",[["2500","Advokattjenester.","69.100","Juridisk tjenesteyting"],["2510","Juridisk rådgivning.","69.100","Juridisk tjenesteyting"]]],["340","Teknisk konsulenttjenester",[["2520","Ingeniørtjenester.","71.129","Annen teknisk konsulentvirksomhet",["Ingeniør"]],["2530","Rådgivning innen industri.","71.129","Annen teknisk konsulentvirksomhet"],["2550","Industridesign, produktdesign og annen teknisk design.","74.110","Industri-, produkt- og motedesignvirksomhet"],["2560","Rådgivning innen olje og gassutvinning.","71.129","Annen teknisk konsulentvirksomhet"]]],["350","Media og kommunikasjon",[["2570","Journalist.","90.111","Skapende kunstnerisk virksomhet innenfor litteratur"],["2590","Fotograftjenester.","74.200","Fotografvirksomhet",["foto"]],["2595","Forlagsvirksomhet, utgivelse av bøker.","58.110","Utgivelse av bøker",["Forlag","Trykk","Publisering"]],["2600","Markedsføring og reklame.","73.110","Reklamebyråvirksomhet"],["2610","Filmproduksjon.","59.110","Produksjon av film, video og fjernsynsprogrammer",["Film"]],["2620","Etterarbeid knyttet til prod. av film, video og fjernsynsprogrammer.","59.120","Etterarbeid knyttet til produksjon av film, video og fjernsynsprogrammer",["Filmproduksjon","TV","Post-prod","Post-produksjon"]],["2630","PR og kommunikasjonstjenester.","73.300","Pr og kommunikasjonstjenester"]]],["352","Kraftproduksjon",[["2900","Produksjon av elektrisitet fra vannkraft.","35.121","Produksjon av elektrisitet fra vannkraft"],["2901","Produksjon av elektrisitet fra vindkraft.","35.122","Produksjon av elektrisitet fra vindkraft"],["2902","Produksjon av elektrisitet fra biobrensel.","35.129","Produksjon av elektrisitet fra fornybare kilder ikke nevnt annet sted"]]],["355","Investering og holding",[["2830","Investering i aksjer og verdipapirer.","00.000","Uoppgitt",["Investeringsselskap"]],["2832","Hylleselskap, opprettet for videresalg.","00.000","Uoppgitt"],["2835","Holdingselskap.","00.000","Uoppgitt"]]],["370","Annen næringsaktivitet",[["2650","Bedriftsrådgivning, administrativt.","70.200","Bedriftsrådgivning og annen administrativ rådgivning"],["2651","Telefonsalg på vegne av andre.","82.200","Telefonvakttjenester og telefonsalg",["Selger"]],["2652","Begravelsesbyrå.","96.300","Begravelsesbyråvirksomhet og lignende tjenester",["begravelsesagent","begravelse","gravferd"]],["2660","Influenser via vlogging.","90.209","Annen utøvende kunstnerisk virksomhet og underholdningsvirksomhet ikke nevnt annet sted"],["2661","Influenser via blogging.","90.111","Skapende kunstnerisk virksomhet innenfor litteratur"],["2720","Oversettelse- og tolketjenester.","74.300","Oversettelses- og tolkevirksomhet"],["2780","Søm av bunad.","14.210","Produksjon av yttertøy"]]],["380","Alternative behandlingsformer",[["3020","Akupunktør.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3021","Aromaterapeut.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3022","Elektroterapeut.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3023","Ergoterapeut.","86.950","Fysioterapi- og ergoterapitjenester"],["3024","Magnetterapeut.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3025","Gestaltterapeut.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3026","Soneterapeut.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3027","Naturterapeut.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3028","Homøopat.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3029","Kinesolog.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3030","Osteopat.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3031","Naprapat.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"],["3032","Healing.","86.960","Aktiviteter innenfor tradisjonell, komplementær og alternativ medisin"]]],["390","Netthandel",[["2107","Netthandel med kosmetikk, parfyme og andre produkter til personlig pleie.","47.750","Detaljhandel med kosmetikk og toalettartikler",["Nettbutikk","skjønnhet","velvære"]],["3060","Netthandel med sportsutstyr.","47.631","Detaljhandel med sportsvarer",["sportsbutikk"]],["3061","Netthandel med kjøkkeninnredninger og garderobeinnredninger.","47.520","Detaljhandel med jernvarer, byggevarer, fargevarer og glass",["kjøkkenbutikk"]],["3063","Netthandel med kunst.","47.690","Detaljhandel med kulturvarer ikke nevnt annet sted",["kunstgalleri","galleri"]],["3064","Netthandel med garn og tilbehør.","47.510","Detaljhandel med tekstiler og utstyrsvarer",["strikkebutikk","strikketøy","håndarbeid"]],["3065","Netthandel med klær.","47.710","Detaljhandel med klær",["Nettbutikk"]],["3066","Netthandel med sko.","47.720","Detaljhandel med skotøy og lærvarer",["Nettbutikk"]],["3067","Netthandel med tekstiler og utstyrsvarer.","47.510","Detaljhandel med tekstiler og utstyrsvarer",["Nettbutikk"]],["3098","Netthandel med møbler.","47.551","Detaljhandel med møbler, gjelder også madrasser"],["3099","Netthandel med interiørartikler.","47.559","Detaljhandel med innredningsartikler ikke nevnt annet sted"]]],["392","Brukthandel",[["3090","Netthandel med antikviteter.","47.790","Detaljhandel med brukte varer",["antikvitetsbutikk","bruktbutikk","Nettbutikk"]],["3092","Netthandel med brukte møbler og annet innbo.","47.790","Detaljhandel med brukte varer",["bruktbutikk","nettbutikk"]],["3093","Butikkhandel med antikviteter.","47.790","Detaljhandel med brukte varer",["antikvitetsbutikk","bruktbutikk"]],["3094","Butikkhandel med brukte klær og sko.","47.790","Detaljhandel med brukte varer",["bruktbutikk","secondhand","vintage","redesign","brukt"]],["3095","Butikkhandel med brukte møbler og annet innbo.","47.790","Detaljhandel med brukte varer",["antikvitetsbutikk","møbelbutikk","bruktbutikk"]],["3096","Netthandel med brukte klær.","47.790","Detaljhandel med brukte varer",["bruktbutikk","secondhand","vintage","redesign","brukt","Nettbutikk"]],["3097","Netthandel med brukte sko.","47.790","Detaljhandel med brukte varer",["bruktbutikk","secondhand","vintage","redesign","brukt","Nettbutikk"]]]]];
+
+const entries = DATA.flatMap(([catKode, catNavn, rows]) =>
+  rows.map(([kode, tekst, nace, beskrivelse, synonymer]) => ({
+    kode, tekst, nace, beskrivelse, synonymer: synonymer || [], catKode, catNavn,
+  })),
+).map((e, i) => ({
+  ...e,
+  order: i,
+  hTekst: e.tekst.toLowerCase(),
+  hSyn: e.synonymer.join(" ").toLowerCase(),
+  hCat: e.catNavn.toLowerCase(),
+  hBesk: e.beskrivelse.toLowerCase(),
+}));
+
+const $ = (id) => document.getElementById(id);
+const q = $("q");
+const cat = $("cat");
+const results = $("results");
+const count = $("count");
+const toast = $("toast");
+
+cat.append(new Option(`Alle bransjer (${entries.length})`, ""));
+DATA.forEach(([catKode, catNavn, rows]) => cat.append(new Option(`${catNavn} (${rows.length})`, catKode)));
+
+const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function tokens(query) {
+  return query.toLowerCase().split(/[\s,/]+/).map((t) => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}.]+$/gu, "")).filter(Boolean);
+}
+
+function tokenScore(e, t) {
+  if (/^\d/.test(t)) {
+    if (e.kode.startsWith(t) || e.nace.startsWith(t)) return 5;
+    return 0;
+  }
+  if (e.hTekst.includes(t)) return new RegExp(`(^|[^\\p{L}])${escapeRe(t)}`, "u").test(e.hTekst) ? 6 : 4;
+  if (e.hSyn.includes(t)) return 3;
+  if (e.hCat.includes(t)) return 2;
+  if (e.hBesk.includes(t)) return 1;
+  return 0;
+}
+
+function search(query, catKode) {
+  const ts = tokens(query);
+  const pool = catKode ? entries.filter((e) => e.catKode === catKode) : entries;
+  if (ts.length === 0) return { ts, hits: pool };
+  const hits = pool
+    .map((e) => {
+      const scores = ts.map((t) => tokenScore(e, t));
+      return scores.every((s) => s > 0) ? { e, score: scores.reduce((a, b) => a + b, 0) } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.e.order - b.e.order)
+    .map((h) => h.e);
+  return { ts, hits };
+}
+
+function highlight(text, ts) {
+  const words = ts.filter((t) => !/^\d/.test(t)).sort((a, b) => b.length - a.length);
+  if (words.length === 0) return escapeHtml(text);
+  const re = new RegExp(`(${words.map(escapeRe).join("|")})`, "giu");
+  return text.split(re).map((part, i) => (i % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part))).join("");
+}
+
+function row(e, ts, showCat) {
+  const synHit = ts.length > 0 && !ts.some((t) => e.hTekst.includes(t)) && ts.some((t) => e.hSyn.includes(t));
+  return `<li class="row">
+    <div>
+      <p class="txt">${highlight(e.tekst, ts)}</p>
+      <p class="meta">${showCat ? `<span class="chip">${escapeHtml(e.catNavn)}</span>` : ""}Næringskode <span class="nace">${e.nace}</span> ${escapeHtml(e.beskrivelse)}${synHit ? ` · treff på «${escapeHtml(e.synonymer.join(", "))}»` : ""}</p>
+    </div>
+    <div class="side">
+      <span class="kode"><small>Kode</small>${e.kode}</span>
+      <button class="copy" type="button" data-kode="${e.kode}">Kopier</button>
+    </div>
+  </li>`;
+}
+
+function render() {
+  const query = q.value.trim();
+  const { ts, hits } = search(query, cat.value);
+  const total = cat.value ? entries.filter((e) => e.catKode === cat.value).length : entries.length;
+  count.textContent = ts.length ? `${hits.length} av ${total} tekster` : `${total} tekster`;
+
+  if (hits.length === 0) {
+    results.innerHTML = `<div class="empty"><h2>Ingen faste tekster passer «${escapeHtml(query)}»</h2><p>Prøv et annet ord, for eksempel det selskapet selger eller yrket ditt. Eller bruk en egen beskrivelse, se under.</p></div>`;
+    return;
+  }
+
+  if (ts.length) {
+    results.innerHTML = `<section class="group"><ul class="list">${hits.map((e) => row(e, ts, true)).join("")}</ul></section>`;
+    return;
+  }
+
+  const groups = DATA.filter(([k]) => !cat.value || k === cat.value);
+  results.innerHTML = groups.map(([k, navn]) => {
+    const rows = hits.filter((e) => e.catKode === k);
+    return `<section class="group"><h2>${escapeHtml(navn)} <span class="n">${rows.length}</span></h2><ul class="list">${rows.map((e) => row(e, ts, false)).join("")}</ul></section>`;
+  }).join("");
+}
+
+let toastTimer;
+function showToast(text) {
+  toast.textContent = text;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+}
+
+function selectText(el) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+results.addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button.copy");
+  if (!btn) return;
+  const e = entries.find((x) => x.kode === btn.dataset.kode);
+  const text = `${e.tekst} (kode ${e.kode})`;
+  const done = () => {
+    btn.textContent = "Kopiert";
+    btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "Kopier"; btn.classList.remove("done"); }, 1800);
+    showToast(`Kopiert: ${text}`);
+  };
+  const fallback = () => {
+    selectText(btn.closest("li").querySelector(".txt"));
+    showToast("Teksten er merket. Kopier den med Ctrl+C eller ⌘C.");
+  };
+  try {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } catch {
+    fallback();
+  }
+});
+
+document.querySelectorAll(".hint").forEach((b) => b.addEventListener("click", () => {
+  q.value = b.textContent;
+  render();
+  q.focus();
+}));
+
+q.addEventListener("input", render);
+cat.addEventListener("change", render);
+render();
+</script>
+
+</body></html>
